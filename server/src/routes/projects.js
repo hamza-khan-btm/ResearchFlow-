@@ -7,6 +7,7 @@ import { requireRole } from '../middleware/auth.js';
 import { canChange, loadProject } from '../middleware/project.js';
 import { listProjects, projectMembers } from '../services/projects.js';
 import { documentRoutes } from './documents.js';
+import { milestoneRoutes } from './milestones.js';
 import { objectiveRoutes } from './objectives.js';
 import { progressRoutes } from './progress.js';
 
@@ -61,6 +62,7 @@ export function projectRoutes(db, uploadDir) {
   });
 
   one.use('/objectives', objectiveRoutes(db));
+  one.use('/milestones', milestoneRoutes(db));
   one.use('/documents', documentRoutes(db, uploadDir));
   one.use('/progress', progressRoutes(db));
 
