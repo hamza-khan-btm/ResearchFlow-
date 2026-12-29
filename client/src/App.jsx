@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './auth.jsx';
 import Layout from './components/Layout.jsx';
 import { PageTitle } from './components/ui.jsx';
 import Account from './pages/Account.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import Deadlines from './pages/Deadlines.jsx';
 import Departments from './pages/Departments.jsx';
 import Login from './pages/Login.jsx';
@@ -13,9 +14,8 @@ import Objectives from './pages/project/Objectives.jsx';
 import Overview from './pages/project/Overview.jsx';
 import Progress from './pages/project/Progress.jsx';
 import Projects from './pages/Projects.jsx';
+import Report from './pages/Report.jsx';
 import Users from './pages/Users.jsx';
-
-const Home = () => <PageTitle>Welcome, {useAuth().user.name}</PageTitle>;
 
 const NotFound = () => (
   <>
@@ -33,7 +33,7 @@ function Pages() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
+        <Route index element={<Dashboard />} />
         <Route path="account" element={<Account />} />
         <Route path="projects/:projectId" element={<Project />}>
           <Route index element={<Tab page={Overview} />} />
@@ -44,6 +44,7 @@ function Pages() {
           <Route path="*" element={<NotFound />} />
         </Route>
         {user.role !== 'student' && <Route path="projects" element={<Projects />} />}
+        {user.role !== 'student' && <Route path="report" element={<Report />} />}
         {user.role === 'admin' && (
           <>
             <Route path="users" element={<Users />} />

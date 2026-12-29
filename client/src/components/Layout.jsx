@@ -5,13 +5,19 @@ import { useAction } from '../hooks.js';
 import { ErrorNote } from './ui.jsx';
 
 const links = {
-  student: [],
-  supervisor: [['/projects', 'Projects']],
+  student: [['/', 'Dashboard']],
+  supervisor: [
+    ['/', 'Dashboard'],
+    ['/projects', 'Projects'],
+    ['/report', 'Report'],
+  ],
   admin: [
+    ['/', 'Dashboard'],
     ['/projects', 'Projects'],
     ['/users', 'Users'],
     ['/departments', 'Departments'],
     ['/deadlines', 'Deadlines'],
+    ['/report', 'Report'],
   ],
 };
 
