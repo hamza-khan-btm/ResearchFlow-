@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 
 // Loads a path and keeps the old data on screen while reloading it.
@@ -22,13 +22,24 @@ export function useLoad(path) {
   return { data: fresh ? state.data : null, error: fresh ? state.error : null, reload };
 }
 
-// Scrolls a sideways menu so that the link of the open page is in view (phones).
+// Slides the marker of a menu to the link of the open page. On phones it also scrolls that link into view.
 export function useShowActive(pathname) {
   const ref = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const menu = ref.current;
+    const marker = menu.querySelector('.marker');
     const active = menu.querySelector('[aria-current="page"]');
-    if (active) menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
+    marker.style.opacity = active ? 1 : 0;
+    if (!active) return undefined;
+    const place = () => {
+      marker.style.width = `${active.offsetWidth}px`;
+      marker.style.height = `${active.offsetHeight}px`;
+      marker.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    };
+    place();
+    menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
   }, [pathname]);
   return ref;
 }

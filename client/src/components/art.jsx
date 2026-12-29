@@ -58,10 +58,11 @@ export const Wave = ({ className, seconds = 18, back }) => (
   </svg>
 );
 
-// The deep-water panel on top of a project.
-export const Banner = ({ children }) => (
+// The deep-water panel on top of a project. boat: a small boat sails along it.
+export const Banner = ({ boat, children }) => (
   <div className="relative mb-6 animate-rise overflow-hidden rounded-3xl bg-deep px-5 pt-6 pb-16 text-white shadow-panel md:px-8 md:pt-8">
     <Wave className="bottom-0 h-16 text-sea/60" seconds={26} back />
+    {boat && <div className="cruise absolute inset-x-0 bottom-5"><Boat className="w-11 animate-bob" /></div>}
     <Wave className="bottom-0 h-10 text-lagoon/50" seconds={16} />
     <div className="relative">{children}</div>
   </div>

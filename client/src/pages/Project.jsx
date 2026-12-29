@@ -30,7 +30,7 @@ function Workspace({ project, reload }) {
   const canEdit = role === 'admin' || (role === 'student' && project.status === 'active');
   return (
     <>
-      <Banner>
+      <Banner boat>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <h1 className="min-w-0 text-3xl font-bold break-words md:text-4xl">{project.title}</h1>
           {canEdit && <Button kind="secondary" icon="pencil" onClick={() => setEditing(true)}>Edit project</Button>}
@@ -43,13 +43,14 @@ function Workspace({ project, reload }) {
         </dl>
       </Banner>
       <nav ref={nav} aria-label="Project" className="relative mb-6 flex gap-1 overflow-x-auto">
+        <span aria-hidden="true" className="marker after:absolute after:inset-x-4 after:bottom-1 after:h-1 after:rounded-full after:bg-coral" />
         {tabs.map(([to, label]) => (
           <NavLink
             key={to}
             to={to}
             end
             className={({ isActive }) =>
-              `relative shrink-0 rounded-lg px-4 py-3 text-sm transition-colors after:absolute after:inset-x-4 after:bottom-1 after:h-1 after:rounded-full after:bg-coral after:transition-transform after:duration-300 ${isActive ? 'font-semibold text-deep' : 'text-muted after:scale-x-0 hover:text-deep hover:after:scale-x-40'}`
+              `relative shrink-0 rounded-lg px-4 py-3 text-sm transition-colors after:absolute after:inset-x-4 after:bottom-1 after:h-1 after:rounded-full after:bg-coral after:scale-x-0 after:transition-transform after:duration-300 ${isActive ? 'font-semibold text-deep' : 'text-muted hover:text-deep hover:after:scale-x-40'}`
             }
           >
             {label}
