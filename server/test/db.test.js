@@ -4,7 +4,7 @@ import { openDb, transaction } from '../src/db.js';
 
 test('migrations create the schema and enforce its rules', () => {
   const db = openDb(':memory:');
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 1);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 2);
   assert.throws(() => db.exec("INSERT INTO users (name, email, password_hash, role) VALUES ('a', 'a@x.pk', 'h', 'root')"));
   assert.throws(() => db.exec("INSERT INTO projects (title, department_id) VALUES ('p', 99)"));
 });

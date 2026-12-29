@@ -23,6 +23,8 @@ export const id = z.coerce.number({ error: 'Choose one.' }).int().positive('Choo
 // An empty choice in a form means none.
 export const optionalId = z.union([z.literal('').transform(() => null), z.null(), id]).default(null);
 export const date = z.iso.date({ error: 'Enter a valid date.' });
+// One day of room: the student's clock can be ahead of the server's.
+export const notFuture = (day) => Date.parse(`${day}T00:00:00Z`) <= Date.now() + 24 * 60 * 60 * 1000;
 
 export function parseId(value) {
   const number = Number(value);

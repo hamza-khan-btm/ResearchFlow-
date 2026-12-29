@@ -66,7 +66,7 @@ function StudentActions({ item, base, setOpen, reload }) {
   );
 }
 
-function ItemForm({ item, noun, base, fields, close }) {
+export function ItemForm({ item, noun, base, fields, close }) {
   const action = useAction(async (values) => {
     await (item.id ? api('PUT', `${base}/${item.id}`, values) : api('POST', base, values));
     close(true);
@@ -78,7 +78,7 @@ function ItemForm({ item, noun, base, fields, close }) {
   );
 }
 
-function DeleteItem({ item, noun, base, close }) {
+export function DeleteItem({ item, noun, base, close }) {
   const action = useAction(async () => {
     await api('DELETE', `${base}/${item.id}`);
     close(true);

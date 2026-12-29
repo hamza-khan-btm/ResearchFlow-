@@ -26,6 +26,8 @@ Never in scope: automatic grading, plagiarism checking, MS/PhD theses, a mobile 
 | Add, edit, submit objectives and milestones | Own project | No | No |
 | Approve them or request changes | No | Assigned projects | No |
 | Submit weekly updates | Own project | No | No |
+| Record experiments | Own project | No | No |
+| Read weekly updates and experiments | Own project | Assigned projects | All |
 | Upload documents and new versions | Own project | No | No |
 | Comment on, approve or return a document | No | Assigned projects | No |
 | Download documents | Own project | Assigned projects | All |
@@ -33,6 +35,8 @@ Never in scope: automatic grading, plagiarism checking, MS/PhD theses, a mobile 
 | Project report | No | Assigned projects | All |
 
 A project that is not yours answers "not found", so its existence is not revealed. A completed or archived project is read-only for students and supervisors.
+
+In a group, each student changes only their own weekly updates and experiments.
 
 ## Status workflow
 
