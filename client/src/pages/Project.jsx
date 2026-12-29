@@ -15,6 +15,7 @@ export default function Project() {
 const tabs = [
   ['', 'Overview'],
   ['objectives', 'Objectives'],
+  ['milestones', 'Milestones'],
   ['progress', 'Weekly updates'],
   ['documents', 'Documents'],
 ];
