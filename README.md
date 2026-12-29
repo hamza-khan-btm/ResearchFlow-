@@ -39,6 +39,7 @@ Settings are optional in development. To change one, copy `server/.env.example` 
 
 ## Documentation
 
+- [User guide: how to run and use the system, with demo logins](docs/guide/ResearchFlow_Guide.pdf)
 - [Requirements, roles and workflow](docs/requirements.md)
 - [Database and API design](docs/design.md)
 - [Wireframes](docs/wireframes.md)

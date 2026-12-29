@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ResearchFlow: how to run and use it</title>
+<style>
+@page{size:A4;margin:15mm 18mm 16mm;@bottom-left{content:"ResearchFlow - guide";font:7.5pt Arial;color:#51686c}@bottom-right{content:"Page " counter(page);font:7.5pt Arial;color:#51686c}}
+*{box-sizing:border-box}body{font:10pt/1.4 Arial,sans-serif;color:#000;margin:0}
+h1{font-size:18pt;color:#06363f;margin:0 0 5px}h2{font-size:13pt;color:#06363f;margin:17px 0 6px;break-after:avoid}h3{font-size:10.5pt;color:#0a5c6b;margin:11px 0 4px;break-after:avoid}
+p{margin:0 0 6px}.g{font-size:8.5pt;color:#51686c}ul,ol{margin:0 0 6px;padding-left:18px}li{margin:4px 0}
+img{width:100%;display:block;border:1px solid #cfdcde;border-radius:4px;margin:6px 0;break-inside:avoid}
+.k{line-height:1.75}.k span{margin-right:12px;display:inline-block}
+i{font:700 7.5pt/15px Arial;display:inline-block;width:15px;height:15px;border-radius:50%;background:#c2410c;color:#fff;text-align:center;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:8.5pt;margin:5px 0 8px}th{background:#06363f;color:#fff;text-align:left}th,td{padding:5px 7px;border:1px solid #cfdcde}tr{break-inside:avoid}tr:nth-child(odd) td{background:#eef6f6}
+code{font:9pt Consolas,monospace}pre{font:9.5pt/1.5 Consolas,monospace;background:#eef6f6;border:1px solid #cfdcde;border-radius:4px;padding:7px 10px;margin:4px 0 7px;white-space:pre-wrap;break-inside:avoid}
+.two{display:grid;grid-template-columns:41% 1fr;gap:16px;align-items:center;break-inside:avoid}
+@media print{img[src*=review],img[src*=report]{width:84%}.new{break-before:page;margin-top:0}}
+@media screen{body{max-width:900px;margin:0 auto;padding:32px 20px 60px;font-size:12pt}.g,table{font-size:10.5pt}h2{margin-top:32px}}
+@media screen and (max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<h1>ResearchFlow: how to run and use it</h1>
+<p class="g">Prepared 30 December 2026. For the FYP coordinator, supervisors, students and whoever runs the system.</p>
+<h2>In short</h2>
+<ul>
+<li>ResearchFlow keeps a Final Year Project in one place: objectives, milestones, weekly updates, experiments, documents and feedback.</li>
+<li>The <b>FYP coordinator</b> (admin) sets up people and projects. The <b>student</b> does the work and submits it. The <b>supervisor</b> approves it or asks for changes.</li>
+<li>There is no sign-up page. The coordinator creates every account.</li>
+</ul>
+<h2>Demo logins</h2>
+<p>The password for all of them is <b><code>demo-password</code></b></p>
+<table><tr><th>Role</th><th>Email</th><th>What you will see</th></tr>
+<tr><td><b>FYP coordinator (admin)</b></td><td><code>admin@demo.test</code></td><td>Everything. This is the highest role; there is no separate superuser.</td></tr>
+<tr><td><b>Supervisor</b></td><td><code>supervisor@demo.test</code></td><td>Library Seat Booking, with work waiting for review</td></tr>
+<tr><td><b>Student</b></td><td><code>student@demo.test</code></td><td>Library Seat Booking</td></tr>
+<tr><td>Student</td><td><code>student2@demo.test</code></td><td>Same group as the student above</td></tr>
+<tr><td>Student</td><td><code>student3@demo.test</code></td><td>Attendance by QR Code, no supervisor yet</td></tr>
+<tr><td>Student</td><td><code>student4@demo.test</code></td><td>Not in a project yet</td></tr></table>
+<p class="g">These accounts exist only after the demo data is added (step 1). They are for trying the system out. Never use them on a real server.</p>
+
+<h2 class="new">1. Run the system</h2>
+<p>You need <b>Node.js 24 or newer</b> from nodejs.org. To check, run <code>node -v</code>. The database (SQLite) is built in, so there is nothing else to install.</p>
+<h3>First time</h3>
+<ol>
+<li>Open <b>Command Prompt</b> in the project folder, the one that holds <code>package.json</code>.</li>
+<li>Install the packages:<pre>npm install</pre></li>
+<li>Add the demo data and logins:<pre>npm run seed</pre></li>
+<li>Start the system:<pre>npm run dev</pre></li>
+<li>Open <b>http://localhost:5173</b> in the browser and sign in.</li>
+</ol>
+<h3>Every time after that</h3>
+<p>Run only <code>npm run dev</code> and open the same address. Keep the Command Prompt window open while you use the system. To stop it, press <b>Ctrl + C</b> there.</p>
+<h3>Start with your own admin, without demo data</h3>
+<p>Skip <code>npm run seed</code> and run this instead. It asks for a password of at least 8 characters.</p>
+<pre>npm run create-admin -- "Your Name" you@example.com</pre>
+<h3>If something goes wrong</h3>
+<table><tr><th style="width:42%">You see</th><th>Do this</th></tr>
+<tr><td>"running scripts is disabled on this system"</td><td>You are in PowerShell. Use Command Prompt.</td></tr>
+<tr><td>"The database already has users"</td><td>The demo data, or your own, is already there. Skip <code>npm run seed</code>.</td></tr>
+<tr><td>"EADDRINUSE", or the page opens on another port</td><td>The system is already running in another window. Use that one, or stop it first.</td></tr>
+<tr><td>"The email or password is not correct" with a demo login</td><td>Run <code>npm run seed</code> once. If it was run before, the password may have been changed.</td></tr></table>
+<p class="g">All data and uploaded files are in <code>server/data</code>. To back up, stop the system and copy that folder.</p>
+
+<h2 class="new">2. Sign in and out</h2>
+<img src="img/login.png" alt="Sign-in page">
+<p class="k"><span><i>1</i>Your email.</span><span><i>2</i>Your password.</span><span><i>3</i>Sign in.</span></p>
+<ul>
+<li><b>Change password</b> and <b>Sign out</b> are at the bottom of the menu. On a phone they are the two icons at the top.</li>
+<li>Change the first password the coordinator gave you. Your other devices are then signed out.</li>
+<li><b>Forgot the password?</b> The coordinator sets a new one for you.</li>
+<li>After 10 wrong attempts you wait 15 minutes. You stay signed in for 7 days.</li></ul>
+
+<h2 class="new">3. FYP coordinator (admin)</h2>
+<img src="img/admin-dashboard.png" alt="Coordinator dashboard">
+<p class="k"><span><i>1</i>Menu.</span><span><i>2</i>Totals.</span><span><i>3</i>Projects with no supervisor, no students or an overdue milestone.</span><span><i>4</i>Upcoming deadlines.</span></p>
+<h3>Set up in this order</h3>
+<ol><li><b>Departments:</b> add each department.</li><li><b>Users:</b> add supervisors and students.</li><li><b>Projects:</b> add a project and choose its supervisor and students.</li><li><b>Deadlines:</b> add dates such as the proposal defence.</li></ol>
+
+<h2 class="new">Users</h2>
+<img src="img/users.png" alt="Users page">
+<p class="k"><span><i>1</i>Add a person.</span><span><i>2</i>Search, or filter by role.</span><span><i>3</i>Change details, set a new password or deactivate.</span></p>
+<div class="two"><img src="img/add-user.png" alt="Add user form"><div>
+<ul><li>Choose the <b>role</b>: Student, Supervisor or FYP coordinator.</li><li>Give the person their email and first password yourself. The system sends no email.</li>
+<li>Accounts are not deleted. Set <b>Account</b> to <b>Deactivated</b> and the person can no longer sign in. Their work stays.</li>
+<li>To change the role of someone in a project, first remove them from the project.</li></ul></div></div>
+
+<h2 class="new">Projects</h2>
+<div class="two"><img src="img/add-project.png" alt="Add project form"><div>
+<ul><li>Click <b>Add project</b>, fill in the title and choose the department.</li><li>Choose the <b>supervisor</b>. You can also do this later.</li>
+<li>Tick the <b>students</b> in the group. A student can be in one project only, so students who already have one are not listed.</li>
+<li>To change any of this, open the project and click <b>Edit project</b>.</li>
+<li>When the project ends, set its <b>status</b> there to <b>Completed</b> or <b>Archived</b>. Students and supervisors can then only read it.</li></ul></div></div>
+<h2>Deadlines and departments</h2>
+<img src="img/deadlines.png" alt="Deadlines page">
+<p class="k"><span><i>1</i>Add a deadline.</span><span><i>2</i>Change it.</span><span><i>3</i>Delete it.</span></p>
+<ul><li>A deadline applies to one department or to all. The people concerned see it on their dashboard.</li>
+<li>Departments work the same way. A department that still has users or projects cannot be deleted.</li></ul>
+
+<h2 class="new">4. Student</h2>
+<img src="img/student-dashboard.png" alt="Student dashboard">
+<p class="k"><span><i>1</i>Open your project.</span><span><i>2</i>What is approved so far.</span><span><i>3</i>Next milestones.</span><span><i>4</i>Latest feedback from the supervisor.</span></p>
+
+<h2 class="new">Objectives and milestones</h2>
+<img src="img/objectives.png" alt="Objectives tab">
+<p class="k"><span><i>1</i>Add an objective.</span><span><i>2</i>Send it to the supervisor.</span><span><i>3</i>Change it.</span><span><i>4</i>Its status.</span></p>
+<table><tr><th style="width:27%">Status</th><th>Meaning</th></tr>
+<tr><td><b>Draft</b></td><td>Only saved. Click <b>Submit for approval</b> when it is ready.</td></tr>
+<tr><td><b>Waiting for review</b></td><td>With the supervisor. You cannot change it now.</td></tr>
+<tr><td><b>Changes requested</b></td><td>Read the feedback, edit, and submit again.</td></tr>
+<tr><td><b>Approved</b></td><td>Done. It can no longer be changed.</td></tr></table>
+<p>Milestones work the same way and also have a due date. Submit a milestone when you have reached it. It shows as <b>overdue</b> if the date passes before it is approved.</p>
+
+<h2 class="new">Weekly updates</h2>
+<div class="two"><img src="img/weekly.png" alt="Add weekly update form"><div>
+<ul><li>Each student in the group adds one update a week.</li><li>Pick any day of that week, then write the <b>work done</b>. Blockers and next steps are optional.</li><li>You can edit your own updates, not those of others in the group.</li></ul></div></div>
+<h2>Experiments</h2>
+<p>Write down what you tried: title, date and method, then the result and conclusion. You can edit and delete only your own.</p>
+<h2>Documents</h2>
+<div class="two"><img src="img/upload.png" alt="Upload document form"><div>
+<ul><li>Click <b>Upload document</b>. PDF or DOCX, up to 10 MB.</li><li>It goes to the supervisor at once.</li>
+<li>After feedback, click <b>Upload new version</b> on the same document. Old versions stay available.</li></ul></div></div>
+
+<h2 class="new">5. Supervisor</h2>
+<img src="img/supervisor-dashboard.png" alt="Supervisor dashboard">
+<p class="k"><span><i>1</i>Work waiting for you. Click to open it.</span><span><i>2</i>Progress of your projects.</span></p>
+<p>You see only the projects assigned to you.</p>
+<h2 class="new">Review work</h2>
+<img src="img/review.png" alt="Review form">
+<p class="k"><span><i>1</i>Write feedback.</span><span><i>2</i>Approve.</span><span><i>3</i>Send it back. Feedback is needed for this.</span><span><i>4</i>Comment without deciding.</span></p>
+<ul><li>Objectives, milestones and documents are all reviewed this way.</li><li>An approval cannot be undone, so read first.</li><li>For documents, only the latest version can be reviewed.</li></ul>
+<h2>Report</h2>
+<img src="img/report.png" alt="Project report">
+<p class="k"><span><i>1</i>Download the report as a CSV file, which opens in Excel.</span></p>
+<p>Supervisors see their own projects here. The coordinator sees all of them.</p>
+
+<h2 class="new">6. Try the whole flow with the demo logins</h2>
+<ol><li>Sign in as <code>student@demo.test</code>. Open <b>My project</b>, then <b>Objectives</b>, and submit the draft objective.</li>
+<li>Sign out. Sign in as <code>supervisor@demo.test</code>. Click the objective under <b>Waiting for your review</b> and approve it.</li>
+<li>Sign in as the student again. The dashboard shows one more approved objective and the feedback.</li>
+<li>Sign in as <code>admin@demo.test</code>. Open <b>Report</b> and see the same progress there.</li></ol>
+<h2>7. Who can do what</h2>
+<table><tr><th style="width:43%">Action</th><th>Student</th><th>Supervisor</th><th>Coordinator</th></tr>
+<tr><td>See a project and download its documents</td><td>Own</td><td>Assigned</td><td>All</td></tr>
+<tr><td>Add a project, choose its people and status</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Edit the project title and description</td><td>Own</td><td>No</td><td>Yes</td></tr>
+<tr><td>Add and submit objectives, milestones, documents</td><td>Own</td><td>No</td><td>No</td></tr>
+<tr><td>Write weekly updates and experiments</td><td>Own</td><td>No</td><td>No</td></tr>
+<tr><td>Approve, ask for changes, comment</td><td>No</td><td>Assigned</td><td>No</td></tr>
+<tr><td>Manage users, departments, deadlines</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Project report</td><td>No</td><td>Assigned</td><td>All</td></tr></table>
+<h2>8. Good to know</h2>
+<ul><li>The coordinator sees all work but does not approve it. Only the supervisor does.</li>
+<li>No supervisor on a project means nobody can approve its work.</li>
+<li>AI document analysis and summaries are not in this version. They belong to Sprint 4.</li></ul>
+</body></html>
