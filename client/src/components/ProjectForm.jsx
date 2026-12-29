@@ -58,13 +58,14 @@ function Assignment({ project, fields, studentIds, setStudentIds }) {
                     placeholder="Search students"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="my-2 block w-full rounded border border-stone-400 bg-white px-3 py-2"
+                    className="my-2 block min-h-11 w-full rounded-xl border border-[#7f9a9e] bg-white px-3.5 py-2.5"
                   />
-                  <div className="max-h-40 overflow-y-auto rounded border border-line bg-white p-3">
+                  <div className="max-h-40 overflow-y-auto rounded-xl border border-line bg-mist p-3">
                     {shown.map((u) => (
-                      <label key={u.id} className="flex gap-2 py-1 text-sm">
+                      <label key={u.id} className="flex gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-white">
                         <input
                           type="checkbox"
+                          className="size-5 shrink-0 accent-sea"
                           checked={studentIds.includes(u.id)}
                           onChange={(e) =>
                             setStudentIds((ids) => (e.target.checked ? [...ids, u.id] : ids.filter((other) => other !== u.id)))
@@ -75,7 +76,7 @@ function Assignment({ project, fields, studentIds, setStudentIds }) {
                     ))}
                     {!shown.length && <p className="text-sm text-muted">No free student found.</p>}
                   </div>
-                  {fields.student_ids && <p className="mt-1 text-sm text-red-800">{fields.student_ids}</p>}
+                  {fields.student_ids && <p className="mt-1 text-sm text-coral-dark">{fields.student_ids}</p>}
                 </fieldset>
                 {project && (
                   <Field label="Status" as="select" name="status" defaultValue={project.status} hint="Completed and archived projects are read-only for students and supervisors.">

@@ -5,6 +5,13 @@ export const projectStatusNames = { active: 'Active', completed: 'Completed', ar
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const formatDay = (day) => (day ? dayFormat.format(new Date(`${day}T00:00:00Z`)) : '');
 
+const dayParts = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const splitDay = (day) => dayParts.format(new Date(`${day}T00:00:00Z`)).split(' ');
+export function daysLeft(day) {
+  const days = Math.round((Date.parse(day) - Date.parse(today())) / 86_400_000);
+  return days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
+}
+
 const momentFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 export const formatMoment = (moment) => momentFormat.format(new Date(moment));
 
@@ -20,6 +27,8 @@ export const statusNames = {
   approved: 'Approved',
   changes_requested: 'Changes requested',
 };
+
+export const statusIcons = { draft: 'pencil', submitted: 'clock', approved: 'check', changes_requested: 'back' };
 
 export function mondayOf(date) {
   const monday = new Date(date);

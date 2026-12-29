@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { useAuth } from '../../auth.jsx';
+import { Icon } from '../../components/art.jsx';
 import { FeedbackList, ReviewForm } from '../../components/Review.jsx';
-import { Button, Empty, ErrorNote, Field, Dialog, Loaded, Section, Status } from '../../components/ui.jsx';
+import { Button, Empty, ErrorNote, Field, Dialog, linkClass, Loaded, Section, Status } from '../../components/ui.jsx';
 import { documentTypeNames, formatMoment, formatSize } from '../../format.js';
 import { useAction, useLoad } from '../../hooks.js';
 
@@ -14,18 +15,21 @@ export default function Documents({ project }) {
   const active = project.status === 'active';
   const student = role === 'student' && active;
   return (
-    <Section title="Documents" actions={student && <Button onClick={() => setUploading({})}>Upload document</Button>}>
+    <Section title="Documents" actions={student && <Button icon="upload" onClick={() => setUploading({})}>Upload document</Button>}>
       <Loaded from={documents}>
         {(rows) =>
           rows.length ? (
-            <ul className="divide-y divide-line">
+            <ul className="stagger divide-y divide-line">
               {rows.map((document) => (
                 <li key={document.id} className="py-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3 className="min-w-0 text-lg font-semibold break-words">
-                      {document.title} <span className="text-sm font-normal text-muted">{documentTypeNames[document.type]}</span>
-                    </h3>
-                    {student && <Button kind="secondary" onClick={() => setUploading(document)}>Upload new version</Button>}
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-foam text-sea"><Icon name="file" /></span>
+                      <h3 className="min-w-0 text-lg font-semibold break-words">
+                        {document.title} <span className="block text-sm font-normal text-muted">{documentTypeNames[document.type]}</span>
+                      </h3>
+                    </div>
+                    {student && <Button kind="secondary" icon="upload" onClick={() => setUploading(document)}>Upload new version</Button>}
                   </div>
                   <ol className="mt-3 space-y-5">
                     {document.versions.map((version, index) => (
@@ -68,7 +72,7 @@ function Version({ version, latest, path, canReview, reload }) {
       <div className="flex flex-wrap justify-between gap-x-6 gap-y-1">
         <p className="min-w-0 break-words">
           Version {version.version}:{' '}
-          <a href={`/api${path}/file`} download className="font-semibold text-cloth underline underline-offset-2">{version.original_name}</a>
+          <a href={`/api${path}/file`} download className={linkClass}>{version.original_name}</a>
         </p>
         {replaced ? <span className="text-sm text-muted">Replaced by a newer version</span> : <Status value={version.status} />}
       </div>

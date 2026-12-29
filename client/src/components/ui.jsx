@@ -1,24 +1,27 @@
 import { useEffect, useId, useRef } from 'react';
-import { statusNames } from '../format.js';
+import { statusIcons, statusNames } from '../format.js';
+import { Icon } from './art.jsx';
 
 const buttonStyles = {
-  primary: 'bg-cloth text-white hover:bg-cloth-dark',
-  secondary: 'border border-line bg-white text-ink hover:border-cloth',
-  danger: 'border border-red-800 bg-white text-red-800 hover:bg-red-50',
+  primary: 'bg-sea text-white hover:bg-deep hover:shadow-lift',
+  secondary: 'border border-line bg-white text-ink hover:border-lagoon hover:shadow-lift',
+  danger: 'border border-coral bg-white text-coral-dark hover:bg-coral/10 hover:shadow-lift',
 };
 
 export const buttonClass = (kind = 'primary') =>
-  `inline-flex items-center justify-center rounded px-4 py-2 text-sm font-semibold disabled:opacity-60 ${buttonStyles[kind]}`;
+  `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition duration-200 not-disabled:hover:-translate-y-0.5 not-disabled:active:translate-y-0 not-disabled:active:scale-97 disabled:opacity-60 ${buttonStyles[kind]}`;
 
-export function Button({ kind, busy, children, ...props }) {
+export function Button({ kind, busy, icon, wide, children, ...props }) {
   return (
-    <button type="button" {...props} disabled={busy || props.disabled} className={buttonClass(kind)}>
+    <button type="button" {...props} disabled={busy || props.disabled} className={`${buttonClass(kind)} ${wide ? 'w-full' : ''}`}>
+      {icon && <Icon name={icon} className="size-4" />}
       {busy ? 'Please wait…' : children}
     </button>
   );
 }
 
-const inputClass = 'mt-1 block w-full rounded border border-stone-400 bg-white px-3 py-2 text-base';
+const inputClass =
+  'mt-1.5 block min-h-11 w-full rounded-xl border border-[#7f9a9e] bg-white px-3.5 py-2.5 text-base transition duration-200 hover:border-lagoon focus:border-lagoon focus:ring-4 focus:ring-lagoon/20 focus:outline-none aria-invalid:border-coral-dark file:mr-3 file:rounded-lg file:border-0 file:bg-foam file:px-3 file:py-1 file:font-semibold file:text-sea';
 
 // as: 'input', 'textarea' or 'select'.
 export function Field({ label, as: Tag = 'input', error, hint, ...props }) {
@@ -34,7 +37,7 @@ export function Field({ label, as: Tag = 'input', error, hint, ...props }) {
         {...props}
       />
       {(error || hint) && (
-        <p id={`${id}-note`} className={`mt-1 text-sm ${error ? 'text-red-800' : 'text-muted'}`}>{error || hint}</p>
+        <p id={`${id}-note`} className={`mt-1 text-sm ${error ? 'text-coral-dark' : 'text-muted'}`}>{error || hint}</p>
       )}
     </div>
   );
@@ -43,14 +46,21 @@ export function Field({ label, as: Tag = 'input', error, hint, ...props }) {
 export function ErrorNote({ error, retry }) {
   if (!error) return null;
   return (
-    <div role="alert" className="border-l-4 border-red-800 bg-red-50 px-4 py-3 text-sm text-red-900">
+    <div role="alert" className="animate-rise rounded-xl bg-[#ffe9e2] px-4 py-3 text-sm text-[#8a2710]">
       <p>{error.message}</p>
       {retry && <button type="button" onClick={retry} className="mt-1 font-semibold underline">Try again</button>}
     </div>
   );
 }
 
-export const Loading = () => <p role="status" className="py-6 text-muted">Loading…</p>;
+export const Loading = () => (
+  <div role="status" className="space-y-3 py-4">
+    <span className="sr-only">Loading…</span>
+    <div className="skeleton h-5 w-2/3 rounded-lg" />
+    <div className="skeleton h-5 w-full rounded-lg" />
+    <div className="skeleton h-5 w-1/2 rounded-lg" />
+  </div>
+);
 export const Empty = ({ children }) => <p className="py-6 text-muted">{children}</p>;
 
 // Shows loading and error states until the data of useLoad is there.
@@ -63,7 +73,7 @@ export function Loaded({ from, children }) {
 export function PageTitle({ children, actions }) {
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="font-serif text-3xl break-words">{children}</h1>
+      <h1 className="min-w-0 text-3xl font-bold break-words md:text-4xl">{children}</h1>
       {actions}
     </div>
   );
@@ -71,9 +81,9 @@ export function PageTitle({ children, actions }) {
 
 export function Section({ title, actions, children }) {
   return (
-    <section className="mb-10">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b-2 border-cloth pb-2">
-        <h2 className="font-serif text-xl">{title}</h2>
+    <section className="mb-6 rounded-3xl bg-white p-5 shadow-panel md:p-7">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold">{title}</h2>
         {actions}
       </div>
       {children}
@@ -97,10 +107,13 @@ export function Dialog({ title, onClose, children }) {
         event.preventDefault();
         onClose();
       }}
-      className="m-auto w-full max-w-lg rounded bg-paper p-6 text-ink backdrop:bg-black/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-3xl bg-white text-ink shadow-2xl backdrop:bg-deep/60"
     >
-      <h2 id={titleId} className="mb-4 font-serif text-2xl">{title}</h2>
-      {children}
+      {/* The inner part scrolls, so the scrollbar stays inside the round corners. */}
+      <div className="max-h-[92dvh] overflow-y-auto p-6 [scrollbar-width:thin] md:p-8">
+        <h2 id={titleId} className="mb-5 text-2xl font-bold">{title}</h2>
+        {children}
+      </div>
     </dialog>
   );
 }
@@ -131,18 +144,18 @@ export function FormDialog({ title, submitLabel, action, onClose, children }) {
 export function Table({ caption, columns, rows, empty }) {
   if (!rows.length) return <Empty>{empty}</Empty>;
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+    <div className="overflow-x-auto rounded-3xl bg-white px-5 py-2 shadow-panel md:px-7 md:py-4 in-[section]:rounded-none! in-[section]:p-0! in-[section]:shadow-none!">
+      <table role="table" className="stack w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-stone-400">
-            {columns.map(([heading]) => <th key={heading} scope="col" className="py-2 pr-4 font-semibold whitespace-nowrap">{heading}</th>)}
+          <tr role="row" className="border-b border-line text-muted">
+            {columns.map(([heading]) => <th key={heading} scope="col" className="py-3 pr-5 font-semibold">{heading}</th>)}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="stagger">
           {rows.map((row) => (
-            <tr key={row.id} className="border-b border-line align-top">
-              {columns.map(([heading, cell]) => <td key={heading} className="py-3 pr-4">{cell(row)}</td>)}
+            <tr role="row" key={row.id} className="border-b border-line align-middle transition-colors last:border-0 hover:bg-mist">
+              {columns.map(([heading, cell]) => <td role="cell" key={heading} data-label={heading} className="py-3.5 pr-5"><div className="min-w-0 break-words">{cell(row)}</div></td>)}
             </tr>
           ))}
         </tbody>
@@ -167,16 +180,25 @@ export const Part = ({ name, children }) => (
   </div>
 );
 
-export const TextButton = (props) => (
-  <button type="button" {...props} className="mr-4 font-semibold text-cloth underline underline-offset-2" />
+export const TextButton = ({ icon, children, ...props }) => (
+  <button type="button" {...props} className="mr-2 -ml-2.5 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-sea transition duration-200 hover:bg-foam active:scale-95 disabled:opacity-60">
+    {icon && <Icon name={icon} className="size-4" />}
+    {children}
+  </button>
 );
 
+export const linkClass =
+  'font-semibold text-sea underline decoration-lagoon/40 decoration-2 underline-offset-4 transition-colors hover:text-lagoon hover:decoration-coral';
+
 const statusStyles = {
-  approved: 'text-green-900',
-  changes_requested: 'text-red-800',
-  submitted: 'text-amber-900',
+  approved: 'text-[#0b6b4f]',
+  changes_requested: 'text-coral-dark',
+  submitted: 'text-sea',
   draft: 'text-muted',
 };
 export const Status = ({ value }) => (
-  <span className={`text-sm font-semibold whitespace-nowrap ${statusStyles[value]}`}>{statusNames[value]}</span>
+  <span className={`inline-flex items-center gap-1.5 self-start text-sm font-semibold whitespace-nowrap ${statusStyles[value]}`}>
+    <Icon name={statusIcons[value]} className="size-4" />
+    {statusNames[value]}
+  </span>
 );
