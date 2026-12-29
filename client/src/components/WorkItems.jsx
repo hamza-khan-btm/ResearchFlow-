@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useAction, useLoad } from '../hooks.js';
+import { FeedbackList, ReviewForm } from './Review.jsx';
 import { Button, ConfirmDialog, Empty, ErrorNote, FormDialog, Loaded, Section, Status, TextButton } from './ui.jsx';
 
 // The list of objectives or milestones of one project.
@@ -31,6 +32,10 @@ export default function WorkItems({ project, path, title, noun, empty, fields, c
                   </div>
                   {student && ['draft', 'changes_requested'].includes(item.status) && (
                     <StudentActions item={item} base={base} setOpen={setOpen} reload={items.reload} />
+                  )}
+                  <FeedbackList feedback={item.feedback} />
+                  {role === 'supervisor' && active && item.status === 'submitted' && (
+                    <ReviewForm path={`${base}/${item.id}/review`} onDone={items.reload} />
                   )}
                 </li>
               ))}
