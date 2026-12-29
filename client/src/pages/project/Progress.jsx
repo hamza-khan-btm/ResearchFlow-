@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { useAuth } from '../../auth.jsx';
-import { Button, Empty, Field, FormDialog, Loaded, Section, TextButton } from '../../components/ui.jsx';
+import { Button, Empty, Field, FormDialog, Loaded, Part, Section, TextButton } from '../../components/ui.jsx';
 import { formatDay, mondayOf } from '../../format.js';
 import { useAction, useLoad } from '../../hooks.js';
 
@@ -49,13 +49,6 @@ export default function Progress({ project }) {
     </Section>
   );
 }
-
-const Part = ({ name, children }) => (
-  <div>
-    <dt className="text-sm text-muted">{name}</dt>
-    <dd className="whitespace-pre-wrap break-words">{children}</dd>
-  </div>
-);
 
 function UpdateForm({ update, base, close }) {
   const action = useAction(async (values) => {

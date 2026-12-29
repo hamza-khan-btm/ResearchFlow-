@@ -25,7 +25,7 @@ Navigation on the left (on top on a phone), one page title, then the content.
 ```
 Project title                                    [Edit project]
 Group: names        Supervisor: name        Department: name
-[Overview] [Objectives] [Milestones] [Weekly updates] [Documents]
+[Overview] [Objectives] [Milestones] [Weekly updates] [Experiments] [Documents]
 ---------------------------------------------------------------
 Objective text                                       Submitted
 Feedback: name, date, comment

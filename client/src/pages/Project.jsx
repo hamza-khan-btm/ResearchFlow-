@@ -17,6 +17,7 @@ const tabs = [
   ['objectives', 'Objectives'],
   ['milestones', 'Milestones'],
   ['progress', 'Weekly updates'],
+  ['experiments', 'Experiments'],
   ['documents', 'Documents'],
 ];
 

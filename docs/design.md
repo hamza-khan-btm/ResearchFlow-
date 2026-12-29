@@ -23,6 +23,7 @@ erDiagram
   projects ||--o{ objectives : has
   projects ||--o{ milestones : has
   projects ||--o{ progress_updates : has
+  projects ||--o{ experiments : has
   projects ||--o{ documents : has
   documents ||--|{ document_versions : has
   objectives |o--o{ feedback : gets
@@ -31,7 +32,7 @@ erDiagram
   users ||--o{ feedback : writes
 ```
 
-The exact columns are in `server/src/migrations/001_init.sql`. Rules kept by the database itself:
+The exact columns are in `server/src/migrations/`. Rules kept by the database itself:
 
 - One project per student, one weekly update per student per week, one row per document version.
 - A feedback row belongs to exactly one objective, milestone or document version.
@@ -53,6 +54,7 @@ All paths start with `/api`. `P` means `/projects/:projectId`.
 | Objectives | `GET POST P/objectives`, `PUT DELETE P/objectives/:id`, `POST P/objectives/:id/submit`, `POST P/objectives/:id/review` |
 | Milestones | Same as objectives, under `P/milestones` |
 | Weekly updates | `GET POST P/progress`, `PUT P/progress/:id` |
+| Experiments | `GET POST P/experiments`, `PUT DELETE P/experiments/:id` |
 | Documents | `GET POST P/documents`, `POST P/documents/:id/versions`, `GET P/documents/versions/:id/file`, `POST P/documents/versions/:id/review` |
 | Dashboard | `GET /dashboard` |
 | Report | `GET /reports/projects`, add `?format=csv` for a file |

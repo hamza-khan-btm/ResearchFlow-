@@ -159,6 +159,14 @@ export function ConfirmDialog({ title, children, confirmLabel, action, onClose }
   );
 }
 
+// One named text inside a <dl>.
+export const Part = ({ name, children }) => (
+  <div>
+    <dt className="text-sm text-muted">{name}</dt>
+    <dd className="whitespace-pre-wrap break-words">{children}</dd>
+  </div>
+);
+
 export const TextButton = (props) => (
   <button type="button" {...props} className="mr-4 font-semibold text-cloth underline underline-offset-2" />
 );

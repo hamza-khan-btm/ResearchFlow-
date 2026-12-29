@@ -1,6 +1,6 @@
 # ResearchFlow
 
-ResearchFlow is a web application for managing undergraduate Final Year Projects (FYPs). Students, supervisors and the FYP coordinator share one place for objectives, milestones, weekly updates, documents and feedback.
+ResearchFlow is a web application for managing undergraduate Final Year Projects (FYPs). Students, supervisors and the FYP coordinator share one place for objectives, milestones, weekly updates, experiments, documents and feedback.
 
 This version covers Sprints 1 to 3 of the project plan. AI document analysis and LLM summaries come in Sprint 4.
 

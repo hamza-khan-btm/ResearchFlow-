@@ -59,6 +59,11 @@ transaction(db, () => {
   insert('progress_updates', {
     project_id: library, author_id: student, week_start: monday(1), work_done: 'Finished the tables and the sign-in page.', next_steps: 'Start the booking screen.',
   });
+  insert('experiments', {
+    project_id: library, author_id: student, title: 'Seat search with an index', performed_on: day(-5),
+    method: 'Ran the free-seat query on 10,000 sample bookings, with and without an index on the date.',
+    result: 'Both gave the same seats. The query with the index was faster.', conclusion: 'Keep the index.',
+  });
   insert('deadlines', { title: 'Mid-term presentation', due_date: day(30) });
   insert('deadlines', { title: 'Proposal defence', due_date: day(14), department_id: se });
 });

@@ -9,6 +9,7 @@ import Departments from './pages/Departments.jsx';
 import Login from './pages/Login.jsx';
 import Project from './pages/Project.jsx';
 import Documents from './pages/project/Documents.jsx';
+import Experiments from './pages/project/Experiments.jsx';
 import Milestones from './pages/project/Milestones.jsx';
 import Objectives from './pages/project/Objectives.jsx';
 import Overview from './pages/project/Overview.jsx';
@@ -40,6 +41,7 @@ function Pages() {
           <Route path="objectives" element={<Tab page={Objectives} />} />
           <Route path="milestones" element={<Tab page={Milestones} />} />
           <Route path="progress" element={<Tab page={Progress} />} />
+          <Route path="experiments" element={<Tab page={Experiments} />} />
           <Route path="documents" element={<Tab page={Documents} />} />
           <Route path="*" element={<NotFound />} />
         </Route>

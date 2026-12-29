@@ -1,15 +1,12 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { date, HttpError, onConflict, optionalText, parse, parseId, text } from '../lib/http.js';
+import { date, HttpError, notFuture, onConflict, optionalText, parse, parseId, text } from '../lib/http.js';
 import { canChange } from '../middleware/project.js';
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const schema = z.object({
   week_start: date
     .refine((day) => new Date(`${day}T00:00:00Z`).getUTCDay() === 1, 'A week starts on a Monday.')
-    // One day of room: the student's clock can be ahead of the server's.
-    .refine((day) => Date.parse(`${day}T00:00:00Z`) <= Date.now() + DAY_MS, 'This week has not started yet.'),
+    .refine(notFuture, 'This week has not started yet.'),
   work_done: text(5000),
   blockers: optionalText(2000),
   next_steps: optionalText(2000),

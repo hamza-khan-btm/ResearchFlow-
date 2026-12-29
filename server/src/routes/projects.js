@@ -7,6 +7,7 @@ import { requireRole } from '../middleware/auth.js';
 import { canChange, loadProject } from '../middleware/project.js';
 import { listProjects, projectMembers } from '../services/projects.js';
 import { documentRoutes } from './documents.js';
+import { experimentRoutes } from './experiments.js';
 import { milestoneRoutes } from './milestones.js';
 import { objectiveRoutes } from './objectives.js';
 import { progressRoutes } from './progress.js';
@@ -65,6 +66,7 @@ export function projectRoutes(db, uploadDir) {
   one.use('/milestones', milestoneRoutes(db));
   one.use('/documents', documentRoutes(db, uploadDir));
   one.use('/progress', progressRoutes(db));
+  one.use('/experiments', experimentRoutes(db));
 
   // People already on the project may stay, even if their account was deactivated later.
   function checkPeople(input, project) {
