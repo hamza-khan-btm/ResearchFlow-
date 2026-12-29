@@ -125,3 +125,39 @@ export function FormDialog({ title, submitLabel, action, onClose, children }) {
     </Dialog>
   );
 }
+
+// columns: [heading, row => cell][]
+export function Table({ caption, columns, rows, empty }) {
+  if (!rows.length) return <Empty>{empty}</Empty>;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b border-stone-400">
+            {columns.map(([heading]) => <th key={heading} scope="col" className="py-2 pr-4 font-semibold whitespace-nowrap">{heading}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.id} className="border-b border-line align-top">
+              {columns.map(([heading, cell]) => <td key={heading} className="py-3 pr-4">{cell(row)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function ConfirmDialog({ title, children, confirmLabel, action, onClose }) {
+  return (
+    <FormDialog title={title} submitLabel={confirmLabel} action={action} onClose={onClose}>
+      <p>{children}</p>
+    </FormDialog>
+  );
+}
+
+export const TextButton = (props) => (
+  <button type="button" {...props} className="mr-4 font-semibold text-cloth underline underline-offset-2" />
+);
