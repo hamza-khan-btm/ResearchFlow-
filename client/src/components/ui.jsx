@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { statusIcons, statusNames } from '../format.js';
-import { Icon } from './art.jsx';
+import { Boat, Icon, Wave } from './art.jsx';
 
 const buttonStyles = {
   primary: 'bg-sea text-white hover:bg-deep hover:shadow-lift',
@@ -9,7 +9,7 @@ const buttonStyles = {
 };
 
 export const buttonClass = (kind = 'primary') =>
-  `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition duration-200 not-disabled:hover:-translate-y-0.5 not-disabled:active:translate-y-0 not-disabled:active:scale-97 disabled:opacity-60 ${buttonStyles[kind]}`;
+  `ripple relative inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition duration-200 not-disabled:hover:-translate-y-0.5 not-disabled:active:translate-y-0 not-disabled:active:scale-97 disabled:opacity-60 ${buttonStyles[kind]}`;
 
 export function Button({ kind, busy, busyLabel = 'Please wait…', icon, wide, children, ...props }) {
   return (
@@ -61,7 +61,16 @@ export const Loading = () => (
     <div className="skeleton h-5 w-1/2 rounded-lg" />
   </div>
 );
-export const Empty = ({ children }) => <p className="py-6 text-muted">{children}</p>;
+
+export const Empty = ({ children }) => (
+  <div className="flex items-center gap-4 py-5">
+    <span className="relative flex size-16 shrink-0 justify-center overflow-hidden rounded-full bg-lagoon/30 pt-3">
+      <Boat className="h-8 animate-bob" />
+      <Wave className="bottom-0 h-6 w-[400%] text-lagoon" seconds={14} />
+    </span>
+    <p className="min-w-0 text-muted">{children}</p>
+  </div>
+);
 
 // Shows loading and error states until the data of useLoad is there.
 export function Loaded({ from, children }) {
@@ -81,7 +90,7 @@ export function PageTitle({ children, actions }) {
 
 export function Section({ title, actions, children }) {
   return (
-    <section className="mb-6 rounded-3xl bg-white p-5 shadow-panel md:p-7">
+    <section className="surface mb-6 rounded-3xl bg-white p-5 shadow-panel md:p-7">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-bold">{title}</h2>
         {actions}
@@ -198,7 +207,7 @@ const statusStyles = {
 };
 export const Status = ({ value }) => (
   <span className={`inline-flex items-center gap-1.5 self-start text-sm font-semibold whitespace-nowrap ${statusStyles[value]}`}>
-    <Icon name={statusIcons[value]} className="size-4" />
+    <Icon key={value} name={statusIcons[value]} className="pop size-4" />
     {statusNames[value]}
   </span>
 );

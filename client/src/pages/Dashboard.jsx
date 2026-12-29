@@ -6,6 +6,7 @@ import ProgressTable from '../components/ProgressTable.jsx';
 import { Empty, linkClass, Loaded, PageTitle, Section, Status } from '../components/ui.jsx';
 import { daysLeft, formatDay, formatMoment, splitDay, statusNames, today } from '../format.js';
 import { useLoad } from '../hooks.js';
+import { useCount } from '../motion.js';
 
 const views = { student: StudentView, supervisor: SupervisorView, admin: AdminView };
 
@@ -146,11 +147,12 @@ function AdminView({ totals, attention, deadlines }) {
 const Total = ({ name, children }) => (
   <div className="flex flex-col-reverse justify-end">
     <dt className="text-sm text-white/80">{name}</dt>
-    <dd className="font-display text-4xl font-bold md:text-5xl">{children}</dd>
+    <dd className="font-display text-4xl font-bold md:text-5xl">{useCount(children)}</dd>
   </div>
 );
 
 function Share({ label, done, all }) {
+  const count = useCount(done);
   return (
     <div className="flex items-center gap-5">
       <svg viewBox="0 0 100 100" aria-hidden="true" className="w-24 shrink-0 -rotate-90" fill="none" strokeWidth="11">
@@ -158,7 +160,7 @@ function Share({ label, done, all }) {
         {done > 0 && <circle cx="50" cy="50" r="42" pathLength="100" strokeDasharray={`${(done / all) * 100} 100`} className="ring stroke-lagoon" />}
       </svg>
       <p className="text-muted">
-        <strong className="block font-display text-2xl text-ink">{all ? `${done} of ${all}` : 'None yet'}</strong>
+        <strong className="block font-display text-2xl text-ink">{all ? `${count} of ${all}` : 'None yet'}</strong>
         {label}
       </p>
     </div>

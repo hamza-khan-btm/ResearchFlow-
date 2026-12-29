@@ -65,6 +65,33 @@
   .ring { animation: ring 1.2s var(--ease-soft) 0.2s backwards; }
   .sail { animation: sail 1.6s var(--ease-soft) 0.3s backwards; }
   .reveal { animation: reveal 1.6s var(--ease-soft) 0.3s backwards; }
+  .marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transition: transform 0.45s var(--ease-soft), width 0.45s var(--ease-soft), opacity 0.2s;
+  }
+  .ripple::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .paper { position: fixed; z-index: 30; width: 10px; height: 14px; pointer-events: none; }
+  .pop { animation: pop 0.5s var(--ease-soft) 0.25s backwards; }
+  .cruise { transform: translateX(1.5rem); animation: cruise 48s linear -5s infinite; }
+
+  /* Panels below the fold come up while they scroll into view. */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .surface { animation: surface linear both; animation-timeline: view(); animation-range: cover 0px cover 120px; }
+    }
+  }
+
   /* Sign-in: a wrong password brings a storm, a right one lets the boat sail and the water rise. */
   .shake { animation: shake 0.5s ease-in-out; }
   .storm { animation: storm 1.4s ease-in-out; }
@@ -101,6 +128,9 @@
 @keyframes ring { from { stroke-dasharray: 0 100; } }
 @keyframes sail { from { left: 0; } }
 @keyframes reveal { from { clip-path: inset(0 100% 0 0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } }
+@keyframes cruise { from { transform: translateX(-3rem); } to { transform: translateX(100%); } }
+@keyframes surface { from { opacity: 0.2; transform: translateY(44px) scale(0.97); } }
 @keyframes shake {
   15%, 55% { transform: translateX(-10px); }
   35%, 75% { transform: translateX(10px); }
