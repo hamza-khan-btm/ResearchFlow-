@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { statusNames } from '../format.js';
 
 const buttonStyles = {
   primary: 'bg-cloth text-white hover:bg-cloth-dark',
@@ -160,4 +161,14 @@ export function ConfirmDialog({ title, children, confirmLabel, action, onClose }
 
 export const TextButton = (props) => (
   <button type="button" {...props} className="mr-4 font-semibold text-cloth underline underline-offset-2" />
+);
+
+const statusStyles = {
+  approved: 'text-green-900',
+  changes_requested: 'text-red-800',
+  submitted: 'text-amber-900',
+  draft: 'text-muted',
+};
+export const Status = ({ value }) => (
+  <span className={`text-sm font-semibold whitespace-nowrap ${statusStyles[value]}`}>{statusNames[value]}</span>
 );

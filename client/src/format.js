@@ -13,3 +13,16 @@ export function dayString(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 export const today = () => dayString(new Date());
+
+export const statusNames = {
+  draft: 'Draft',
+  submitted: 'Waiting for review',
+  approved: 'Approved',
+  changes_requested: 'Changes requested',
+};
+
+export function mondayOf(date) {
+  const monday = new Date(date);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return dayString(monday);
+}

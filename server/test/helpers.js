@@ -47,5 +47,19 @@ export async function startApp(t) {
     return call;
   }
 
-  return { db, client, addUser, signIn };
+  // A project with student ali and supervisor nawaz; sara and other are outsiders.
+  async function withProject() {
+    db.exec("INSERT INTO departments (name) VALUES ('CS')");
+    const ids = {};
+    for (const [role, name] of [['student', 'ali'], ['student', 'sara'], ['supervisor', 'nawaz'], ['supervisor', 'other'], ['admin', 'admin']]) {
+      ids[name] = addUser(role, name, 1);
+    }
+    db.prepare('INSERT INTO projects (title, department_id, supervisor_id) VALUES (?, 1, ?)').run('One', ids.nawaz);
+    db.prepare('INSERT INTO project_members (project_id, student_id) VALUES (1, ?)').run(ids.ali);
+    const people = {};
+    await Promise.all(Object.keys(ids).map(async (name) => (people[name] = await signIn(name))));
+    return { ids, ...people };
+  }
+
+  return { db, client, addUser, signIn, withProject };
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { NavLink, Outlet, useParams } from 'react-router';
 import { useAuth } from '../auth.jsx';
 import ProjectForm from '../components/ProjectForm.jsx';
 import { Button, Loaded, PageTitle } from '../components/ui.jsx';
@@ -11,6 +11,12 @@ export default function Project() {
   const project = useLoad(`/projects/${projectId}`);
   return <Loaded from={project}>{(data) => <Workspace key={data.id} project={data} reload={project.reload} />}</Loaded>;
 }
+
+const tabs = [
+  ['', 'Overview'],
+  ['objectives', 'Objectives'],
+  ['progress', 'Weekly updates'],
+];
 
 function Workspace({ project, reload }) {
   const { role } = useAuth().user;
@@ -25,7 +31,19 @@ function Workspace({ project, reload }) {
         <Fact name="Department">{project.department}</Fact>
         <Fact name="Status">{projectStatusNames[project.status]}</Fact>
       </dl>
-      <p className="max-w-prose whitespace-pre-wrap break-words">{project.description || 'No description yet.'}</p>
+      <nav aria-label="Project" className="mb-8 flex flex-wrap gap-x-6 gap-y-1 border-b border-line">
+        {tabs.map(([to, label]) => (
+          <NavLink
+            key={to}
+            to={to}
+            end
+            className={({ isActive }) => `-mb-px border-b-2 py-2 text-sm ${isActive ? 'border-cloth font-semibold' : 'border-transparent hover:border-muted'}`}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <Outlet context={project} />
       {editing && (
         <ProjectForm
           project={project}

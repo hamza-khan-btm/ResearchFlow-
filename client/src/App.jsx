@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Route, Routes, useOutletContext } from 'react-router';
 import { AuthProvider, useAuth } from './auth.jsx';
 import Layout from './components/Layout.jsx';
 import { PageTitle } from './components/ui.jsx';
@@ -7,6 +7,9 @@ import Deadlines from './pages/Deadlines.jsx';
 import Departments from './pages/Departments.jsx';
 import Login from './pages/Login.jsx';
 import Project from './pages/Project.jsx';
+import Objectives from './pages/project/Objectives.jsx';
+import Overview from './pages/project/Overview.jsx';
+import Progress from './pages/project/Progress.jsx';
 import Projects from './pages/Projects.jsx';
 import Users from './pages/Users.jsx';
 
@@ -19,6 +22,9 @@ const NotFound = () => (
   </>
 );
 
+// Tabs of a project get the loaded project from the page around them.
+const Tab = ({ page: Page }) => <Page project={useOutletContext()} />;
+
 function Pages() {
   const { user } = useAuth();
   if (!user) return <Login />;
@@ -27,7 +33,12 @@ function Pages() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="account" element={<Account />} />
-        <Route path="projects/:projectId" element={<Project />} />
+        <Route path="projects/:projectId" element={<Project />}>
+          <Route index element={<Tab page={Overview} />} />
+          <Route path="objectives" element={<Tab page={Objectives} />} />
+          <Route path="progress" element={<Tab page={Progress} />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
         {user.role !== 'student' && <Route path="projects" element={<Projects />} />}
         {user.role === 'admin' && (
           <>
