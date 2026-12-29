@@ -1,25 +1,104 @@
 @import 'tailwindcss';
 
-/* Colours of a bound thesis: green cloth, gold lettering, paper pages. */
+/* A paper boat on water: deep sea, clear shallows, white paper, one coral flag. */
 @theme {
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --color-cloth: #1f4037;
-  --color-cloth-dark: #16302a;
-  --color-gold: #d9b765;
-  --color-paper: #f7f6f2;
-  --color-ink: #22282a;
-  --color-muted: #59625f;
-  --color-line: #d8d9d2;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --color-deep: #06343f;
+  --color-sea: #0a5c6b;
+  --color-lagoon: #1c93a0;
+  --color-foam: #d9f0f0;
+  --color-mist: #eef8f7;
+  --color-coral: #ff7a59;
+  --color-coral-dark: #b8391b;
+  --color-ink: #0f2a31;
+  --color-muted: #4d666c;
+  --color-line: #d5e6e6;
+  --shadow-panel: 0 1px 2px rgb(6 52 63 / 0.05), 0 10px 30px -14px rgb(6 52 63 / 0.18);
+  --shadow-lift: 0 10px 22px -10px rgb(6 52 63 / 0.5);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-rise: rise 0.55s var(--ease-soft) backwards;
+  --animate-bob: bob 5s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+    50% { transform: translateY(-7px) rotate(2.5deg); }
+  }
 }
 
 @layer base {
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-mist font-sans text-ink antialiased;
+  }
+  h1, h2 {
+    @apply font-display tracking-tight text-balance;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-cloth;
+    @apply outline-3 outline-offset-2 outline-coral;
   }
-  button:not(:disabled) {
+  button:not(:disabled), select, input[type='checkbox'] {
     cursor: pointer;
+  }
+}
+
+@layer components {
+  /* List entries come in one after the other. */
+  .stagger > * { animation: var(--animate-rise); }
+  .stagger > :nth-child(2) { animation-delay: 60ms; }
+  .stagger > :nth-child(3) { animation-delay: 120ms; }
+  .stagger > :nth-child(4) { animation-delay: 180ms; }
+  .stagger > :nth-child(5) { animation-delay: 240ms; }
+  .stagger > :nth-child(n + 6) { animation-delay: 300ms; }
+
+  /* The drawing repeats every 25%, so moving it by half has no visible jump. */
+  .wave {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    max-width: none;
+    animation: drift 18s linear infinite;
+  }
+  .grow-x { transform-origin: left; animation: grow-x 1s var(--ease-soft) 0.2s backwards; }
+  .ring { animation: ring 1.2s var(--ease-soft) 0.2s backwards; }
+  .sail { animation: sail 1.6s var(--ease-soft) 0.3s backwards; }
+  .reveal { animation: reveal 1.6s var(--ease-soft) 0.3s backwards; }
+  .skeleton {
+    background: linear-gradient(100deg, var(--color-line) 40%, var(--color-mist) 50%, var(--color-line) 60%) 0 0 / 300% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  dialog {
+    transition: opacity 0.3s, transform 0.35s var(--ease-soft);
+    @starting-style { opacity: 0; transform: translateY(28px) scale(0.97); }
+  }
+  dialog::backdrop {
+    transition: opacity 0.3s;
+    @starting-style { opacity: 0; }
+  }
+
+  /* On a phone every table row becomes a small block with its headings beside the values. */
+  @media (width < 48rem) {
+    .stack thead { display: none; }
+    .stack, .stack tbody { display: block; }
+    .stack tr { display: block; padding-block: 0.75rem; }
+    .stack td { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem; padding: 0.3rem 0; }
+    .stack td::before { content: attr(data-label); color: var(--color-muted); }
+  }
+}
+
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+@keyframes sail { from { left: 0; } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
   }
 }

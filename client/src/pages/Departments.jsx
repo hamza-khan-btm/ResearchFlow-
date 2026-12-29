@@ -12,7 +12,7 @@ export default function Departments() {
   };
   return (
     <>
-      <PageTitle actions={<Button onClick={() => setOpen({ edit: {} })}>Add department</Button>}>Departments</PageTitle>
+      <PageTitle actions={<Button icon="plus" onClick={() => setOpen({ edit: {} })}>Add department</Button>}>Departments</PageTitle>
       <Loaded from={departments}>
         {(rows) => (
           <Table
@@ -25,8 +25,8 @@ export default function Departments() {
               ['Projects', (d) => d.projects],
               ['Actions', (d) => (
                 <>
-                  <TextButton onClick={() => setOpen({ edit: d })}>Edit</TextButton>
-                  <TextButton onClick={() => setOpen({ remove: d })}>Delete</TextButton>
+                  <TextButton icon="pencil" onClick={() => setOpen({ edit: d })}>Edit</TextButton>
+                  <TextButton icon="trash" onClick={() => setOpen({ remove: d })}>Delete</TextButton>
                 </>
               )],
             ]}

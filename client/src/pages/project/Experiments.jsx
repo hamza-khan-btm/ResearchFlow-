@@ -16,11 +16,11 @@ export default function Experiments({ project }) {
     if (changed === true) experiments.reload();
   };
   return (
-    <Section title="Experiments" actions={student && <Button onClick={() => setOpen({ edit: {} })}>Add experiment</Button>}>
+    <Section title="Experiments" actions={student && <Button icon="plus" onClick={() => setOpen({ edit: {} })}>Add experiment</Button>}>
       <Loaded from={experiments}>
         {(rows) =>
           rows.length ? (
-            <ul className="divide-y divide-line">
+            <ul className="stagger divide-y divide-line">
               {rows.map((experiment) => (
                 <li key={experiment.id} className="py-4">
                   <h3 className="font-semibold break-words">{experiment.title}</h3>
@@ -32,8 +32,8 @@ export default function Experiments({ project }) {
                   </dl>
                   {student && experiment.author_id === user.id && (
                     <p className="mt-3 text-sm">
-                      <TextButton onClick={() => setOpen({ edit: experiment })}>Edit</TextButton>
-                      <TextButton onClick={() => setOpen({ remove: experiment })}>Delete</TextButton>
+                      <TextButton icon="pencil" onClick={() => setOpen({ edit: experiment })}>Edit</TextButton>
+                      <TextButton icon="trash" onClick={() => setOpen({ remove: experiment })}>Delete</TextButton>
                     </p>
                   )}
                 </li>

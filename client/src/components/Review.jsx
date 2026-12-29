@@ -7,9 +7,9 @@ import { Button, ErrorNote, Field } from './ui.jsx';
 export function FeedbackList({ feedback }) {
   if (!feedback.length) return null;
   return (
-    <ul aria-label="Supervisor feedback" className="mt-3 max-w-prose space-y-3 border-l-2 border-gold pl-4">
+    <ul aria-label="Supervisor feedback" className="stagger mt-3 max-w-prose space-y-2">
       {feedback.map((entry) => (
-        <li key={entry.id} className="text-sm">
+        <li key={entry.id} className="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-sm">
           <p className="text-muted">
             {entry.author}, {formatMoment(entry.created_at)}: {entry.decision ? statusNames[entry.decision] : 'Comment'}
           </p>
@@ -28,7 +28,7 @@ export function ReviewForm({ path, onDone }) {
     onDone();
   });
   return (
-    <div className="mt-4 max-w-prose space-y-3">
+    <div className="mt-4 max-w-prose space-y-3 rounded-2xl bg-mist p-4">
       <Field
         label="Feedback to the student"
         as="textarea"
@@ -41,8 +41,8 @@ export function ReviewForm({ path, onDone }) {
       />
       {!action.fields.comment && <ErrorNote error={action.error} />}
       <div className="flex flex-wrap gap-3">
-        <Button disabled={action.busy} onClick={() => action.run('approved')}>Approve</Button>
-        <Button kind="danger" disabled={action.busy} onClick={() => action.run('changes_requested')}>Request changes</Button>
+        <Button icon="check" disabled={action.busy} onClick={() => action.run('approved')}>Approve</Button>
+        <Button kind="danger" icon="back" disabled={action.busy} onClick={() => action.run('changes_requested')}>Request changes</Button>
         <Button kind="secondary" disabled={action.busy} onClick={() => action.run('comment')}>Comment only</Button>
       </div>
     </div>

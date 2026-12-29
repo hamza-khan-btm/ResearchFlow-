@@ -13,7 +13,7 @@ export default function Deadlines() {
   };
   return (
     <>
-      <PageTitle actions={<Button onClick={() => setOpen({ edit: {} })}>Add deadline</Button>}>Deadlines</PageTitle>
+      <PageTitle actions={<Button icon="plus" onClick={() => setOpen({ edit: {} })}>Add deadline</Button>}>Deadlines</PageTitle>
       <Loaded from={deadlines}>
         {(rows) => (
           <Table
@@ -26,8 +26,8 @@ export default function Deadlines() {
               ['Applies to', (d) => d.department ?? 'All departments'],
               ['Actions', (d) => (
                 <>
-                  <TextButton onClick={() => setOpen({ edit: d })}>Edit</TextButton>
-                  <TextButton onClick={() => setOpen({ remove: d })}>Delete</TextButton>
+                  <TextButton icon="pencil" onClick={() => setOpen({ edit: d })}>Edit</TextButton>
+                  <TextButton icon="trash" onClick={() => setOpen({ remove: d })}>Delete</TextButton>
                 </>
               )],
             ]}

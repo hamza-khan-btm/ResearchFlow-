@@ -12,11 +12,11 @@ export default function Progress({ project }) {
   const [editing, setEditing] = useState(null);
   const student = user.role === 'student' && project.status === 'active';
   return (
-    <Section title="Weekly updates" actions={student && <Button onClick={() => setEditing({})}>Add weekly update</Button>}>
+    <Section title="Weekly updates" actions={student && <Button icon="plus" onClick={() => setEditing({})}>Add weekly update</Button>}>
       <Loaded from={updates}>
         {(rows) =>
           rows.length ? (
-            <ul className="divide-y divide-line">
+            <ul className="stagger divide-y divide-line">
               {rows.map((update) => (
                 <li key={update.id} className="py-4">
                   <h3 className="font-semibold">Week of {formatDay(update.week_start)}, {update.author}</h3>
@@ -26,7 +26,7 @@ export default function Progress({ project }) {
                     <Part name="Next steps">{update.next_steps || 'None recorded'}</Part>
                   </dl>
                   {student && update.author_id === user.id && (
-                    <p className="mt-3 text-sm"><TextButton onClick={() => setEditing(update)}>Edit</TextButton></p>
+                    <p className="mt-3 text-sm"><TextButton icon="pencil" onClick={() => setEditing(update)}>Edit</TextButton></p>
                   )}
                 </li>
               ))}

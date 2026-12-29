@@ -19,11 +19,11 @@ export default function WorkItems({ project, path, title, noun, empty, fields, c
     if (changed === true) items.reload();
   };
   return (
-    <Section title={title} actions={student && <Button onClick={() => setOpen({ edit: {} })}>Add {noun}</Button>}>
+    <Section title={title} actions={student && <Button icon="plus" onClick={() => setOpen({ edit: {} })}>Add {noun}</Button>}>
       <Loaded from={items}>
         {(rows) =>
           rows.length ? (
-            <ul className="divide-y divide-line">
+            <ul className="stagger divide-y divide-line">
               {rows.map((item) => (
                 <li key={item.id} className="py-4">
                   <div className="flex flex-wrap justify-between gap-x-6 gap-y-1">
@@ -58,9 +58,9 @@ function StudentActions({ item, base, setOpen, reload }) {
   });
   return (
     <div className="mt-3 text-sm">
-      <TextButton onClick={submit.run} disabled={submit.busy}>Submit for approval</TextButton>
-      <TextButton onClick={() => setOpen({ edit: item })}>Edit</TextButton>
-      <TextButton onClick={() => setOpen({ remove: item })}>Delete</TextButton>
+      <TextButton icon="send" onClick={submit.run} disabled={submit.busy}>Submit for approval</TextButton>
+      <TextButton icon="pencil" onClick={() => setOpen({ edit: item })}>Edit</TextButton>
+      <TextButton icon="trash" onClick={() => setOpen({ remove: item })}>Delete</TextButton>
       <ErrorNote error={submit.error} />
     </div>
   );

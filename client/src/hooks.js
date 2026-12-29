@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 
 // Loads a path and keeps the old data on screen while reloading it.
@@ -20,6 +20,17 @@ export function useLoad(path) {
 
   const fresh = state.path === path;
   return { data: fresh ? state.data : null, error: fresh ? state.error : null, reload };
+}
+
+// Scrolls a sideways menu so that the link of the open page is in view (phones).
+export function useShowActive(pathname) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const menu = ref.current;
+    const active = menu.querySelector('[aria-current="page"]');
+    if (active) menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
+  return ref;
 }
 
 // Runs one request at a time and keeps its error for the form.

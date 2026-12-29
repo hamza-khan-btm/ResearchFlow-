@@ -23,7 +23,7 @@ export default function Milestones({ project }) {
           <h3 className="font-semibold">{item.title}</h3>
           <p className="text-sm text-muted">
             Due {formatDay(item.due_date)}
-            {item.status !== 'approved' && item.due_date < today() && <strong className="text-red-800"> (overdue)</strong>}
+            {item.status !== 'approved' && item.due_date < today() && <strong className="text-coral-dark"> (overdue)</strong>}
           </p>
           {item.description && <p className="mt-1 whitespace-pre-wrap">{item.description}</p>}
         </>

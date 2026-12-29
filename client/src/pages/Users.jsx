@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api.js';
+import { Person } from '../components/art.jsx';
 import { Button, Field, FormDialog, Loaded, PageTitle, Table, TextButton } from '../components/ui.jsx';
 import { roleNames } from '../format.js';
 import { useAction, useLoad } from '../hooks.js';
@@ -17,7 +18,7 @@ export default function Users() {
     (!role || user.role === role) && `${user.name} ${user.email}`.toLowerCase().includes(search.trim().toLowerCase());
   return (
     <>
-      <PageTitle actions={<Button onClick={() => setEditing({})}>Add user</Button>}>Users</PageTitle>
+      <PageTitle actions={<Button icon="plus" onClick={() => setEditing({})}>Add user</Button>}>Users</PageTitle>
       <div className="mb-4 grid max-w-xl gap-4 sm:grid-cols-2">
         <Field label="Search by name or email" type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
         <Field label="Role" as="select" value={role} onChange={(e) => setRole(e.target.value)}>
@@ -32,12 +33,12 @@ export default function Users() {
             rows={rows.filter(matches)}
             empty="No users match this search."
             columns={[
-              ['Name', (u) => u.name],
+              ['Name', (u) => <Person name={u.name} />],
               ['Email', (u) => u.email],
               ['Role', (u) => roleNames[u.role]],
               ['Department', (u) => u.department ?? 'Not set'],
               ['Account', (u) => (u.active ? 'Active' : 'Deactivated')],
-              ['Actions', (u) => <TextButton onClick={() => setEditing(u)}>Edit</TextButton>],
+              ['Actions', (u) => <TextButton icon="pencil" onClick={() => setEditing(u)}>Edit</TextButton>],
             ]}
           />
         )}
