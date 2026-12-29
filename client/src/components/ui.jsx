@@ -11,17 +11,17 @@ const buttonStyles = {
 export const buttonClass = (kind = 'primary') =>
   `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition duration-200 not-disabled:hover:-translate-y-0.5 not-disabled:active:translate-y-0 not-disabled:active:scale-97 disabled:opacity-60 ${buttonStyles[kind]}`;
 
-export function Button({ kind, busy, icon, wide, children, ...props }) {
+export function Button({ kind, busy, busyLabel = 'Please wait…', icon, wide, children, ...props }) {
   return (
     <button type="button" {...props} disabled={busy || props.disabled} className={`${buttonClass(kind)} ${wide ? 'w-full' : ''}`}>
       {icon && <Icon name={icon} className="size-4" />}
-      {busy ? 'Please wait…' : children}
+      {busy ? busyLabel : children}
     </button>
   );
 }
 
 const inputClass =
-  'mt-1.5 block min-h-11 w-full rounded-xl border border-[#7f9a9e] bg-white px-3.5 py-2.5 text-base transition duration-200 hover:border-lagoon focus:border-lagoon focus:ring-4 focus:ring-lagoon/20 focus:outline-none aria-invalid:border-coral-dark file:mr-3 file:rounded-lg file:border-0 file:bg-foam file:px-3 file:py-1 file:font-semibold file:text-sea';
+  'mt-1.5 block min-h-11 w-full rounded-xl border border-[#7f9a9e] bg-white px-3.5 py-2.5 text-base transition duration-200 hover:border-lagoon focus:border-lagoon focus:ring-4 focus:ring-lagoon/20 focus:outline-none aria-invalid:border-coral-dark aria-invalid:bg-[#fff4f0] aria-invalid:ring-coral/25 file:mr-3 file:rounded-lg file:border-0 file:bg-foam file:px-3 file:py-1 file:font-semibold file:text-sea';
 
 // as: 'input', 'textarea' or 'select'.
 export function Field({ label, as: Tag = 'input', error, hint, ...props }) {

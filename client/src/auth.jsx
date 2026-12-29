@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { api } from './api.js';
 import { ErrorNote, Loading } from './components/ui.jsx';
 
@@ -19,9 +20,12 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('signed-out', signedOut);
   }, []);
 
-  async function signIn(email, password) {
+  // welcome: the motion to finish before the dashboard replaces the sign-in page.
+  async function signIn(email, password, welcome) {
     const data = await api('POST', '/auth/login', { email, password });
-    setUser(data.user);
+    await welcome(data.user);
+    if (document.startViewTransition) document.startViewTransition(() => flushSync(() => setUser(data.user)));
+    else setUser(data.user);
   }
   async function signOut() {
     await api('POST', '/auth/logout');
