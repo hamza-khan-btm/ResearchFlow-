@@ -13,7 +13,7 @@ import { userRoutes } from './routes/users.js';
 
 const clientDir = path.join(import.meta.dirname, '../../client/dist');
 
-export function createApp({ db }) {
+export function createApp({ db, uploadDir }) {
   const app = express();
   app.set('trust proxy', config.trustProxy);
   app.use(helmet());
@@ -35,7 +35,7 @@ export function createApp({ db }) {
   api.use('/users', userRoutes(db));
   api.use('/departments', departmentRoutes(db));
   api.use('/deadlines', deadlineRoutes(db));
-  api.use('/projects', projectRoutes(db));
+  api.use('/projects', projectRoutes(db, uploadDir));
   api.use(() => {
     throw new HttpError(404, 'Not found.');
   });

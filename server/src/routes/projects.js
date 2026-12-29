@@ -6,6 +6,7 @@ import { HttpError, id, optionalId, optionalText, parse, text } from '../lib/htt
 import { requireRole } from '../middleware/auth.js';
 import { canChange, loadProject } from '../middleware/project.js';
 import { listProjects, projectMembers } from '../services/projects.js';
+import { documentRoutes } from './documents.js';
 import { objectiveRoutes } from './objectives.js';
 import { progressRoutes } from './progress.js';
 
@@ -17,7 +18,7 @@ const adminSchema = studentSchema.extend({
   status: z.enum(PROJECT_STATUSES).default('active'),
 });
 
-export function projectRoutes(db) {
+export function projectRoutes(db, uploadDir) {
   const router = Router();
 
   router.get('/', (req, res) => res.json(listProjects(db, req.user)));
@@ -60,6 +61,7 @@ export function projectRoutes(db) {
   });
 
   one.use('/objectives', objectiveRoutes(db));
+  one.use('/documents', documentRoutes(db, uploadDir));
   one.use('/progress', progressRoutes(db));
 
   // People already on the project may stay, even if their account was deactivated later.

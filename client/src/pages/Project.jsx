@@ -16,6 +16,7 @@ const tabs = [
   ['', 'Overview'],
   ['objectives', 'Objectives'],
   ['progress', 'Weekly updates'],
+  ['documents', 'Documents'],
 ];
 
 function Workspace({ project, reload }) {

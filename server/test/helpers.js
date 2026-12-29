@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createApp } from '../src/app.js';
 import { openDb } from '../src/db.js';
 import { hashPassword } from '../src/lib/password.js';
@@ -7,12 +10,14 @@ const passwordHash = await hashPassword(PASSWORD);
 
 export async function startApp(t) {
   const db = openDb(':memory:');
-  const server = createApp({ db }).listen(0);
+  const uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'researchflow-'));
+  const server = createApp({ db, uploadDir }).listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   t.after(() => {
     server.close();
     server.closeAllConnections();
     db.close();
+    fs.rmSync(uploadDir, { recursive: true, force: true });
   });
   const base = `http://localhost:${server.address().port}/api`;
 
@@ -61,5 +66,5 @@ export async function startApp(t) {
     return { ids, ...people };
   }
 
-  return { db, client, addUser, signIn, withProject };
+  return { db, uploadDir, client, addUser, signIn, withProject };
 }
