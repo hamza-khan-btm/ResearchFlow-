@@ -4,6 +4,8 @@ import express from 'express';
 import helmet from 'helmet';
 import { config } from './config.js';
 import { errorHandler, HttpError } from './lib/http.js';
+import { requireUser } from './middleware/auth.js';
+import { authRoutes } from './routes/auth.js';
 
 const clientDir = path.join(import.meta.dirname, '../../client/dist');
 
@@ -22,6 +24,10 @@ export function createApp({ db }) {
     db.prepare('SELECT 1').get();
     res.json({ ok: true });
   });
+  api.use('/auth', authRoutes(db));
+
+  // Everything below needs a signed-in user.
+  api.use(requireUser(db));
   api.use(() => {
     throw new HttpError(404, 'Not found.');
   });

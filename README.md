@@ -15,6 +15,12 @@ npm run dev
 
 Open http://localhost:5173. The API runs on port 4000. The database file and uploads are created in `server/data/`.
 
+Create the first admin account, then sign in with it:
+
+```
+npm run create-admin -- "Your Name" you@example.com
+```
+
 Settings are optional in development. To change one, copy `server/.env.example` to `server/.env`.
 
 ## Other commands

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env --watch src/index.js",
     "start": "node --env-file-if-exists=.env src/index.js",
+    "create-admin": "node --env-file-if-exists=.env src/scripts/create-admin.js",
     "test": "node --test"
   },
   "dependencies": {
