@@ -1,4 +1,7 @@
 // Runs the real server in memory, so the pages are tested against the real API.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 import { createApp } from '../../server/src/app.js';
@@ -14,17 +17,20 @@ HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
 HTMLDialogElement.prototype.close ??= function () { this.open = false; };
 
 let server;
+let uploadDir;
 afterEach(() => {
   cleanup();
   server?.close();
   server?.closeAllConnections();
+  if (uploadDir) fs.rmSync(uploadDir, { recursive: true, force: true });
   vi.unstubAllGlobals();
   window.history.pushState({}, '', '/');
 });
 
 export async function startServer() {
   const db = openDb(':memory:');
-  server = createApp({ db }).listen(0);
+  uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'researchflow-'));
+  server = createApp({ db, uploadDir }).listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   const origin = `http://localhost:${server.address().port}`;
   let cookie = '';

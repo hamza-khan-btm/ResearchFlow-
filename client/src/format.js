@@ -26,3 +26,7 @@ export function mondayOf(date) {
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   return dayString(monday);
 }
+
+export const documentTypeNames = { proposal: 'Proposal', methodology: 'Methodology', report: 'Report', other: 'Other' };
+export const formatSize = (bytes) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;

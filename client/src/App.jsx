@@ -7,6 +7,7 @@ import Deadlines from './pages/Deadlines.jsx';
 import Departments from './pages/Departments.jsx';
 import Login from './pages/Login.jsx';
 import Project from './pages/Project.jsx';
+import Documents from './pages/project/Documents.jsx';
 import Objectives from './pages/project/Objectives.jsx';
 import Overview from './pages/project/Overview.jsx';
 import Progress from './pages/project/Progress.jsx';
@@ -37,6 +38,7 @@ function Pages() {
           <Route index element={<Tab page={Overview} />} />
           <Route path="objectives" element={<Tab page={Objectives} />} />
           <Route path="progress" element={<Tab page={Progress} />} />
+          <Route path="documents" element={<Tab page={Documents} />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         {user.role !== 'student' && <Route path="projects" element={<Projects />} />}
