@@ -40,7 +40,14 @@ export async function startServer() {
         .prepare('INSERT INTO users (name, email, password_hash, role, department_id) VALUES (?, ?, ?, ?, ?)')
         .run(name, `${name.toLowerCase()}@uni.test`, passwordHash, role, departmentId).lastInsertRowid,
     );
-  return { db, addUser };
+  // A project with student Ali and supervisor Nawaz.
+  const addProject = () => {
+    db.exec("INSERT INTO departments (name) VALUES ('Computer Science')");
+    const [student, supervisor] = [addUser('student', 'Ali', 1), addUser('supervisor', 'Nawaz', 1)];
+    db.prepare("INSERT INTO projects (title, department_id, supervisor_id) VALUES ('ResearchFlow', 1, ?)").run(supervisor);
+    db.prepare('INSERT INTO project_members (project_id, student_id) VALUES (1, ?)').run(student);
+  };
+  return { db, addUser, addProject };
 }
 
 export async function signIn(user, screen, name) {

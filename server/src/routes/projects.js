@@ -6,6 +6,8 @@ import { HttpError, id, optionalId, optionalText, parse, text } from '../lib/htt
 import { requireRole } from '../middleware/auth.js';
 import { canChange, loadProject } from '../middleware/project.js';
 import { listProjects, projectMembers } from '../services/projects.js';
+import { objectiveRoutes } from './objectives.js';
+import { progressRoutes } from './progress.js';
 
 const studentSchema = z.object({ title: text(200), description: optionalText(5000) });
 const adminSchema = studentSchema.extend({
@@ -56,6 +58,9 @@ export function projectRoutes(db) {
     }
     res.status(204).end();
   });
+
+  one.use('/objectives', objectiveRoutes(db));
+  one.use('/progress', progressRoutes(db));
 
   // People already on the project may stay, even if their account was deactivated later.
   function checkPeople(input, project) {
