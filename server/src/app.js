@@ -9,7 +9,9 @@ import { authRoutes } from './routes/auth.js';
 import { deadlineRoutes } from './routes/deadlines.js';
 import { departmentRoutes } from './routes/departments.js';
 import { projectRoutes } from './routes/projects.js';
+import { reportRoutes } from './routes/reports.js';
 import { userRoutes } from './routes/users.js';
+import { dashboardFor } from './services/dashboard.js';
 
 const clientDir = path.join(import.meta.dirname, '../../client/dist');
 
@@ -35,6 +37,8 @@ export function createApp({ db, uploadDir }) {
   api.use('/users', userRoutes(db));
   api.use('/departments', departmentRoutes(db));
   api.use('/deadlines', deadlineRoutes(db));
+  api.use('/reports', reportRoutes(db));
+  api.get('/dashboard', (req, res) => res.json(dashboardFor(db, req.user)));
   api.use('/projects', projectRoutes(db, uploadDir));
   api.use(() => {
     throw new HttpError(404, 'Not found.');

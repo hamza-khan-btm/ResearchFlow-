@@ -21,6 +21,12 @@ Create the first admin account, then sign in with it:
 npm run create-admin -- "Your Name" you@example.com
 ```
 
+Or start with demo data (empty database only, never on a real server):
+
+```
+npm run seed
+```
+
 Settings are optional in development. To change one, copy `server/.env.example` to `server/.env`.
 
 ## Other commands
