@@ -1,15 +1,19 @@
 import { NavLink, Outlet } from 'react-router';
 import { useAuth } from '../auth.jsx';
+import { roleNames } from '../format.js';
 import { useAction } from '../hooks.js';
 import { ErrorNote } from './ui.jsx';
 
 const links = {
   student: [],
-  supervisor: [],
-  admin: [],
+  supervisor: [['/projects', 'Projects']],
+  admin: [
+    ['/projects', 'Projects'],
+    ['/users', 'Users'],
+    ['/departments', 'Departments'],
+    ['/deadlines', 'Deadlines'],
+  ],
 };
-
-const roleNames = { student: 'Student', supervisor: 'Supervisor', admin: 'FYP coordinator' };
 
 const linkClass = ({ isActive }) =>
   `block rounded px-3 py-2 text-sm ${isActive ? 'bg-cloth-dark font-semibold text-gold' : 'text-white hover:bg-cloth-dark'}`;

@@ -20,6 +20,8 @@ export const text = (max) =>
   z.string({ error: 'Required.' }).trim().min(1, 'Required.').max(max, `Use at most ${max} characters.`);
 export const optionalText = (max) => z.string().trim().max(max, `Use at most ${max} characters.`).default('');
 export const id = z.coerce.number({ error: 'Choose one.' }).int().positive('Choose one.');
+// An empty choice in a form means none.
+export const optionalId = z.union([z.literal('').transform(() => null), z.null(), id]).default(null);
 export const date = z.iso.date({ error: 'Enter a valid date.' });
 
 export function parseId(value) {
@@ -37,4 +39,15 @@ export function errorHandler(error, req, res, next) {
   if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON.' });
   console.error(error);
   res.status(500).json({ error: 'Something went wrong on the server. Please try again.' });
+}
+
+// Runs a write and turns a UNIQUE or foreign key refusal into a clear answer.
+export function onConflict(write, message, field) {
+  try {
+    return write();
+  } catch (error) {
+    const constraint = error.code === 'ERR_SQLITE_ERROR' && (error.errcode & 0xff) === 19;
+    if (constraint) throw new HttpError(409, message, field && { [field]: message });
+    throw error;
+  }
 }

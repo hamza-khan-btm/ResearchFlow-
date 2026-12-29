@@ -6,6 +6,10 @@ import { config } from './config.js';
 import { errorHandler, HttpError } from './lib/http.js';
 import { requireUser } from './middleware/auth.js';
 import { authRoutes } from './routes/auth.js';
+import { deadlineRoutes } from './routes/deadlines.js';
+import { departmentRoutes } from './routes/departments.js';
+import { projectRoutes } from './routes/projects.js';
+import { userRoutes } from './routes/users.js';
 
 const clientDir = path.join(import.meta.dirname, '../../client/dist');
 
@@ -28,6 +32,10 @@ export function createApp({ db }) {
 
   // Everything below needs a signed-in user.
   api.use(requireUser(db));
+  api.use('/users', userRoutes(db));
+  api.use('/departments', departmentRoutes(db));
+  api.use('/deadlines', deadlineRoutes(db));
+  api.use('/projects', projectRoutes(db));
   api.use(() => {
     throw new HttpError(404, 'Not found.');
   });

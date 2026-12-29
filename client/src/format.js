@@ -1,0 +1,15 @@
+export const roleNames = { student: 'Student', supervisor: 'Supervisor', admin: 'FYP coordinator' };
+export const projectStatusNames = { active: 'Active', completed: 'Completed', archived: 'Archived' };
+
+// '2027-01-05' is a calendar day, not a moment, so no time zone may shift it.
+const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const formatDay = (day) => (day ? dayFormat.format(new Date(`${day}T00:00:00Z`)) : '');
+
+const momentFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+export const formatMoment = (moment) => momentFormat.format(new Date(moment));
+
+export function dayString(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+export const today = () => dayString(new Date());

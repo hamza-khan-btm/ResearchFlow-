@@ -46,13 +46,13 @@ All paths start with `/api`. `P` means `/projects/:projectId`.
 | Area | Endpoints |
 | --- | --- |
 | Sign-in | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/password` |
-| Users | `GET POST /users`, `PATCH /users/:id` |
-| Departments | `GET POST /departments`, `PATCH DELETE /departments/:id` |
-| Deadlines | `GET POST /deadlines`, `PATCH DELETE /deadlines/:id` |
-| Projects | `GET POST /projects`, `GET PATCH P` |
-| Objectives | `GET POST P/objectives`, `PATCH DELETE P/objectives/:id`, `POST P/objectives/:id/submit`, `POST P/objectives/:id/review` |
+| Users | `GET POST /users`, `PUT /users/:id` |
+| Departments | `GET POST /departments`, `PUT DELETE /departments/:id` |
+| Deadlines | `GET POST /deadlines`, `PUT DELETE /deadlines/:id` |
+| Projects | `GET POST /projects`, `GET PUT P` |
+| Objectives | `GET POST P/objectives`, `PUT DELETE P/objectives/:id`, `POST P/objectives/:id/submit`, `POST P/objectives/:id/review` |
 | Milestones | Same as objectives, under `P/milestones` |
-| Weekly updates | `GET POST P/progress`, `PATCH P/progress/:id` |
+| Weekly updates | `GET POST P/progress`, `PUT P/progress/:id` |
 | Documents | `GET POST P/documents`, `POST P/documents/:id/versions`, `GET P/documents/versions/:id/file`, `POST P/documents/versions/:id/review` |
 | Dashboard | `GET /dashboard` |
 | Report | `GET /reports/projects`, add `?format=csv` for a file |

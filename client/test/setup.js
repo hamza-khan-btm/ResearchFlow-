@@ -42,3 +42,10 @@ export async function startServer() {
     );
   return { db, addUser };
 }
+
+export async function signIn(user, screen, name) {
+  await user.type(await screen.findByLabelText('Email'), `${name.toLowerCase()}@uni.test`);
+  await user.type(screen.getByLabelText('Password'), PASSWORD);
+  await user.click(screen.getByRole('button', { name: 'Sign in' }));
+  await screen.findByRole('navigation', { name: 'Main' });
+}
